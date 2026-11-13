@@ -307,7 +307,7 @@ always @(negedge spi_sck) begin
 			end
 
 			// ethernet status
-			8'h0a: begin
+			8'h2a: begin
 				SPI_MISO <= eth_status[{~byte_cnt[1:0], tx_bit}];
 			end
 
@@ -426,7 +426,6 @@ always @(posedge clk_sys) begin
 	reg [2:0] stick_idx;
 
 	i2c_start <= 0;
-	eth_mac_begin <= 0;
 	eth_mac_strobe <= 0;
 	eth_rx_write_strobe <= 0;
 	serial_strobe_out <= 0;
